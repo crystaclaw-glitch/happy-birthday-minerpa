@@ -71,8 +71,17 @@ document.body.appendChild(mb);
 const play=()=>bgm.play().catch(()=>toast('Lagu belum bisa diputar, cek file lagu.mp3'));
 bgm.onplay=()=>mb.textContent='❚❚ jeda lagu';bgm.onpause=()=>mb.textContent='♫ putar lagu';
 mb.onclick=()=>bgm.paused?play():bgm.pause();
-addEventListener('click',e=>{if(e.target!==mb)play()},{once:true,capture:true});
+// coba langsung nyala; kalau diblokir browser, nyala di sentuhan pertama (ketuk, geser, atau tombol)
+const EV=['click','touchend','pointerup','keydown'];
+const off=()=>EV.forEach(n=>removeEventListener(n,first,true));
+function first(e){if(e.target!==mb&&bgm.paused)bgm.play().then(off).catch(()=>{})}
+EV.forEach(n=>addEventListener(n,first,true));
+bgm.addEventListener('playing',off,{once:true});
+bgm.autoplay=true;bgm.play().catch(()=>{});
 // halaman 7: foto portrait
 const pc=document.createElement('style');
 pc.textContent='.pg{grid-template-columns:repeat(2,min(40vw,17dvh));width:auto;justify-content:center;gap:12px 18px}.pg .pf{aspect-ratio:3/4;max-height:none}.pg .pf img{object-position:50% 50%}';
 document.head.appendChild(pc);
+
+// halaman 4: foto hati, wajah di tengah (file images/hati.jpg)
+const hi=$('.hp img');hi.style.objectPosition='50% 50%';hi.src='images/hati.jpg';
