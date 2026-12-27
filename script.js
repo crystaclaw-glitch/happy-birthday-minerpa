@@ -72,3 +72,7 @@ const play=()=>bgm.play().catch(()=>toast('Lagu belum bisa diputar, cek file lag
 bgm.onplay=()=>mb.textContent='❚❚ jeda lagu';bgm.onpause=()=>mb.textContent='♫ putar lagu';
 mb.onclick=()=>bgm.paused?play():bgm.pause();
 addEventListener('click',e=>{if(e.target!==mb)play()},{once:true,capture:true});
+// halaman 7: foto portrait
+const pc=document.createElement('style');
+pc.textContent='.pg{grid-template-columns:repeat(2,min(40vw,17dvh));width:auto;justify-content:center;gap:12px 18px}.pg .pf{aspect-ratio:3/4;max-height:none}.pg .pf img{object-position:50% 50%}';
+document.head.appendChild(pc);
