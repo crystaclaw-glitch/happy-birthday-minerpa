@@ -83,5 +83,6 @@ const pc=document.createElement('style');
 pc.textContent='.pg{grid-template-columns:repeat(2,min(40vw,17dvh));width:auto;justify-content:center;gap:12px 18px}.pg .pf{aspect-ratio:3/4;max-height:none}.pg .pf img{object-position:50% 50%}';
 document.head.appendChild(pc);
 
-// halaman 4: foto hati, wajah di tengah (file images/hati.jpg)
-const hi=$('.hp img');hi.style.objectPosition='50% 50%';hi.src='images/hati.jpg';
+// tukar foto: cover (slide 1) <-> hati (slide 4)
+$('#cut img').src='images/portrait.jpg';$('#cut img').style.objectPosition='35% 40%';
+$('.hp img').src='images/child.jpg';$('.hp img').style.objectPosition='50% 50%';
