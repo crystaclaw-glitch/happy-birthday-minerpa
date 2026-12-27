@@ -1,5 +1,5 @@
 // ✏️ UBAH DI SINI SAJA: semua tampilan umur & nama otomatis ikut berubah
-const BIRTHDAY_CONFIG={name:"Sayang",age:20,nickname:"My Favorite Girl",birthdayMessage:"Another beautiful chapter begins."};
+const BIRTHDAY_CONFIG={name:"Minerpa",age:20,nickname:"Minerpa",birthdayMessage:"Another beautiful chapter begins.",birthDate:new Date(2026,11,31)};
 const A=BIRTHDAY_CONFIG.age,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rnd=a=>a[Math.random()*a.length|0],vib=n=>navigator.vibrate&&navigator.vibrate(n);
 $$('[data-age]').forEach(e=>e.textContent=A);$$('[data-name]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.name);$$('[data-nick]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.nickname);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('show'),3000)}
@@ -21,7 +21,7 @@ let tx=0;addEventListener('touchstart',e=>tx=e.target.closest('.dg,#lm')?null:e.
 function countUp(){const nv=$('#nv'),t0=performance.now();(function f(t){const p=Math.min((t-t0)/1500,1);nv.textContent=Math.round(A*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
 $('#num').onclick=e=>{const n=$('#num');n.classList.remove('bn');void n.offsetWidth;n.classList.add('bn');burst(e.clientX,e.clientY,50);vib(20);if(e.target.closest('#cut'))toast(BIRTHDAY_CONFIG.birthdayMessage+' ✨')};
 // slide 2 calendar
-const now=new Date(),dm=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),fd=new Date(now.getFullYear(),now.getMonth(),1).getDay();
+const now=BIRTHDAY_CONFIG.birthDate,dm=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),fd=new Date(now.getFullYear(),now.getMonth(),1).getDay();
 $('#mo').textContent=now.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
 const MS=['Hari ini kamu cukup. Titik. 💗','Ada seseorang yang diam-diam bersyukur kamu ada.','Kamu lebih kuat dari hari kemarin.','Istirahat itu bukan menyerah.','Semesta sedang menyiapkan sesuatu yang manis untukmu.','Senyummu mengubah suasana ruangan.','Tidak apa-apa kalau hari ini pelan-pelan.','Kamu dicintai, bahkan di hari-hari biasa.'];
 let g='';['M','S','S','R','K','J','S'].forEach(d=>g+=`<span class="w">${d}</span>`);for(let i=0;i<fd;i++)g+='<span class="w"></span>';for(let d=1;d<=dm;d++)g+=`<span ${d==now.getDate()?'class="td" data-td':''}>${d}</span>`;$('#gr').innerHTML=g;
@@ -39,7 +39,7 @@ $$('[data-t]').forEach(e=>e.addEventListener('click',ev=>{toast(e.dataset.t);pop
 $('#hw').onclick=e=>{$('.hp').classList.toggle('col');burst(e.clientX,e.clientY,40);toast($('.hp').classList.contains('col')?'Film selesai dicuci: warna aslimu muncul 🎞️':'Kembali ke hitam putih klasik 🎞️')};
 $('#hs').onclick=e=>{burst(e.clientX,e.clientY,70);toast('Forever young, selamanya muda di hatiku ♡')};
 // slide 5 envelope
-const LETTER=`Untuk ${BIRTHDAY_CONFIG.name}, kesayanganku.\n\nKalau kamu membaca ini, berarti satu tahun lagi sudah berhasil kamu lewati. Aku ingin kamu tahu bahwa aku bangga sekali padamu: pada caramu bertahan di hari-hari yang berat, pada caramu tetap baik walau dunia tidak selalu baik, dan pada caramu mencintai dengan tulus.\n\nTerima kasih sudah ada. Semoga di usia ${A} ini kamu lebih sayang pada dirimu sendiri, lebih banyak tertawa, dan lebih sering dipeluk oleh hal-hal baik. Apa pun yang terjadi, aku di sini.\n\nSelamat ulang tahun, ${BIRTHDAY_CONFIG.nickname}. ♡`;
+const LETTER=`Untuk ${BIRTHDAY_CONFIG.name},\n\nKalau kamu membaca ini, berarti satu tahun lagi sudah berhasil kamu lewati. Aku ingin kamu tahu betapa aku bangga melihatmu tumbuh sejauh ini—pada caramu bertahan di hari-hari berat, pada hatimu yang tetap lembut, dan pada ketulusanmu yang tak pernah berubah.\n\nTerima kasih sudah pernah menjadi bagian paling berharga dalam hidupku, dan maaf untuk segala salahku di masa lalu. Semoga di usia ${A} ini kamu lebih sayang pada dirimu sendiri, lebih banyak tertawa, dan selalu dipeluk hal-hal baik.\n\nSelamat ulang tahun, ${BIRTHDAY_CONFIG.nickname}. Tetaplah bersinar seperti lilin kecil yang selalu hangat.`;
 $('#lb').innerHTML=LETTER.split('\n\n').map(p=>`<p style="margin-bottom:10px">${p}</p>`).join('');
 $('#seal').onclick=e=>{e.stopPropagation();$('#env').classList.add('open');burst(e.clientX,e.clientY,40);$('#et').textContent='ketuk suratnya untuk membaca 📖'};
 $('#lt').onclick=e=>{if($('#env').classList.contains('open')){e.stopPropagation();$('#lm').classList.add('on');mid()}};
