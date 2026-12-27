@@ -63,3 +63,12 @@ $$('.cds i').forEach(i=>i.onclick=e=>{i.classList.toggle('off');if(i.classList.c
 // draggable stickers
 $$('.dg').forEach(e=>{let sx,sy,ox,oy;e.onpointerdown=v=>{v.stopPropagation();e.setPointerCapture(v.pointerId);sx=v.clientX;sy=v.clientY;ox=e.offsetLeft;oy=e.offsetTop;e.style.right='auto';e.style.bottom='auto';e.style.left=ox+'px';e.style.top=oy+'px';e.classList.add('hold');e.onpointermove=m=>{e.style.left=ox+m.clientX-sx+'px';e.style.top=oy+m.clientY-sy+'px'};e.onpointerup=()=>{e.classList.remove('hold');e.onpointermove=null;burst(e.getBoundingClientRect().left+15,e.getBoundingClientRect().top+15,10)}}});
 go(0);
+// musik: nyala di ketukan pertama, tombol ♫ untuk jeda / putar
+const bgm=new Audio('lagu.mp3');bgm.loop=true;
+const mb=document.createElement('button');mb.textContent='♫ putar lagu';
+mb.style.cssText="position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:40;font:700 14px 'Cormorant Garamond',serif;background:#f2e8d3;color:#8b1d2c;border:1.5px solid #8b1d2c;border-radius:99px;padding:6px 14px;cursor:pointer";
+document.body.appendChild(mb);
+const play=()=>bgm.play().catch(()=>toast('Lagu belum bisa diputar, cek file lagu.mp3'));
+bgm.onplay=()=>mb.textContent='❚❚ jeda lagu';bgm.onpause=()=>mb.textContent='♫ putar lagu';
+mb.onclick=()=>bgm.paused?play():bgm.pause();
+addEventListener('click',e=>{if(e.target!==mb)play()},{once:true,capture:true});
